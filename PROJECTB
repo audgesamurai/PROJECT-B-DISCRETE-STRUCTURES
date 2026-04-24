@@ -1,0 +1,168 @@
+import random
+
+def ticket_priority_simulation():
+    print("\n--- Ticket Priority Simulation ---")
+
+    ticket_types = [
+        "Password Reset",
+        "Printer Issue",
+        "Sophos VPN Problem",
+        "Locked Account",
+        "Email Issue",
+        "Software Install",
+        "Urgent Server Outage",
+        "MFA Issue",
+        "QuickBooks Issue",
+        "Phone VOIP Line Issue"
+    ]
+
+    total_tickets = 75
+    ticket_counts = {}
+
+    for ticket in ticket_types:
+        ticket_counts[ticket] = 0
+
+    for i in range(total_tickets):
+        selected_ticket = random.choice(ticket_types)
+        ticket_counts[selected_ticket] += 1
+
+    print(f"\nTotal Tickets for Today: {total_tickets}")
+    print("\nTicket Counts:")
+
+    for ticket, count in ticket_counts.items():
+        print(f"{ticket}: {count}")
+
+    print("\nPriority Levels:")
+
+    for ticket, count in ticket_counts.items():
+        if ticket in ["Urgent Server Outage", "Sophos VPN Problem", "Locked Account"]:
+            priority = "High Priority"
+        else:
+            priority = "Normal Priority"
+
+        print(f"{ticket}: {priority}")
+
+
+def user_permission_sets():
+    print("\n--- User Permission Set Operations ---")
+
+    admin_permissions = {
+        "Email Access",
+        "VPN Access",
+        "Printer Access",
+        "Password Reset",
+        "Server Access",
+        "User Management",
+        "Software Install"
+    }
+
+    employee_permissions = {
+        "Email Access",
+        "VPN Access",
+        "Printer Access"
+    }
+
+    print("\nAdmin Permissions:")
+    print(admin_permissions)
+
+    print("\nEmployee Permissions:")
+    print(employee_permissions)
+
+    print("\nAll Permissions (Union):")
+    print(admin_permissions.union(employee_permissions))
+
+    print("\nShared Permissions (Intersection):")
+    print(admin_permissions.intersection(employee_permissions))
+
+    print("\nAdmin Only Permissions (Difference):")
+    print(admin_permissions.difference(employee_permissions))
+
+
+def password_reset_logic():
+    print("\n--- Password Reset Logic Check ---")
+
+    print("\nThis checks if an account should be locked.")
+    print("A lockout happens if:")
+    print("1. There are too many failed login attempts")
+    print("2. The account is active")
+    print("3. The account is not already locked")
+
+    attempts_answer = input("\nToo many failed login attempts? (yes/no): ").strip().lower()
+    active_answer = input("Is the account active? (yes/no): ").strip().lower()
+    locked_answer = input("Is the account already locked? (yes/no): ").strip().lower()
+
+    too_many_attempts = attempts_answer == "yes"
+    account_active = active_answer == "yes"
+    already_locked = locked_answer == "yes"
+
+    lockout_triggered = too_many_attempts and account_active and not already_locked
+
+    if lockout_triggered:
+        print("\nResult: Account gets locked.")
+        print("Password reset is needed.")
+    else:
+        print("\nResult: No lockout needed right now.")
+
+    print("\nTruth Table:")
+    print("Attempts\tActive\tAlready Locked\tLockout Triggered")
+
+    truth_values = [True, False]
+
+    for attempts in truth_values:
+        for active in truth_values:
+            for locked in truth_values:
+                result = attempts and active and not locked
+                print(f"{attempts}\t\t{active}\t{locked}\t\t{result}")
+
+
+def gcd_calculator():
+    print("\n--- GCD Calculator ---")
+
+    try:
+        num1 = int(input("\nEnter the first number: "))
+        num2 = int(input("Enter the second number: "))
+
+        original_num1 = num1
+        original_num2 = num2
+
+        while num2 != 0:
+            remainder = num1 % num2
+            num1 = num2
+            num2 = remainder
+
+        print(f"\nThe GCD of {original_num1} and {original_num2} is {num1}.")
+
+    except ValueError:
+        print("\nPlease enter whole numbers only.")
+
+
+def main():
+    while True:
+        print("\n===================================")
+        print("MSP Help Desk Discrete Math Program")
+        print("===================================")
+        print("1. Ticket Priority Simulation")
+        print("2. User Permission Set Operations")
+        print("3. Password Reset Logic Check")
+        print("4. GCD Calculator")
+        print("5. Exit")
+
+        choice = input("\nEnter your choice (1-5): ").strip()
+
+        if choice == "1":
+            ticket_priority_simulation()
+        elif choice == "2":
+            user_permission_sets()
+        elif choice == "3":
+            password_reset_logic()
+        elif choice == "4":
+            gcd_calculator()
+        elif choice == "5":
+            print("\nProgram ended.")
+            break
+        else:
+            print("\nPlease enter a number from 1 to 5.")
+
+
+main(
+
